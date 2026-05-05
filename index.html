@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Kelulusan Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md p-8 bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <div class="bg-blue-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800">Pengumuman Kelulusan</h1>
+            <p class="text-gray-400 text-sm mt-1">Sistem Informasi Kelulusan Mandiri</p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="space-y-4">
+            <div>
+                <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider ml-1">Masukkan NISN</label>
+                <input type="text" id="inputSearch" 
+                    class="w-full px-5 py-4 mt-1 rounded-2xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none transition-all text-lg font-medium" 
+                    placeholder="Contoh: 0079734930">
+            </div>
+            <button onclick="cekHasil()" 
+                class="w-full bg-blue-600 text-white py-4 rounded-2xl font-semibold shadow-lg shadow-blue-200 hover:bg-blue-700 active:scale-[0.98] transition-all">
+                Cek Hasil Sekarang
+            </button>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result" class="mt-10 hidden animate-fade-in">
+            <div class="p-6 rounded-3xl border-2 border-dashed border-gray-100 bg-gray-50/50 text-center">
+                <p id="ucapan" class="text-sm font-medium mb-1"></p>
+                <p id="namaSiswa" class="text-gray-900 font-bold text-xl mb-1"></p>
+                <p id="nisnSiswa" class="text-gray-500 text-sm mb-4"></p>
+                
+                <div id="badgeStatus" class="inline-block px-6 py-2 rounded-full font-bold text-sm tracking-widest uppercase">
+                    ---
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-gray-400 text-[10px] mt-8 uppercase tracking-widest">© 2026 Admin Sekolah</p>
+    </div>
+
+    <script>
+        const dataSiswa = [
+            { nisn: "0079734930", nama: "AFDAL NOVEBRIAN", status: "LULUS" },
+            { nisn: "0067051892", nama: "AGIL ARDIANSYAH", status: "LULUS" },
+            { nisn: "0076223961", nama: "AISYAH DHITA EL MUSLIM", status: "LULUS" },
+            { nisn: "0084663164", nama: "CHELVINA RAMA PUTRI", status: "LULUS" },
+            { nisn: "0086553860", nama: "FAREL AHMAD ZALMAN", status: "LULUS" },
+            { nisn: "0066808790", nama: "FITRIANI", status: "LULUS" },
+            { nisn: "0085886747", nama: "IKHWAN KHOIRI AZRA", status: "LULUS" },
+            { nisn: "0083193819", nama: "IZZAH FACHRY HALIM", status: "LULUS" },
+            { nisn: "0089250383", nama: "M. JAGAD TANZILAH", status: "LULUS" },
+            { nisn: "0072948935", nama: "MAFTUH ARAZAQ", status: "LULUS" },
+            { nisn: "0061377993", nama: "MELATI ILYA KRANI", status: "LULUS" },
+            { nisn: "0072686871", nama: "MEZYA KHALIL EL BANI", status: "LULUS" },
+            { nisn: "0073021950", nama: "MUHAMAD AFDAL", status: "LULUS" },
+            { nisn: "0076613854", nama: "MUHAMAD RHAFLI", status: "LULUS" },
+            { nisn: "0072400799", nama: "MUHAMMAD RAPI", status: "LULUS" },
+            { nisn: "0082232124", nama: "NUR RAHIMA PUTRI", status: "LULUS" },
+            { nisn: "0085500018", nama: "RAISYA FITRI ANISA", status: "LULUS" },
+            { nisn: "0089649518", nama: "ROID FAADHILAH WA’IL", status: "LULUS" },
+            { nisn: "0064911716", nama: "ZAGI BOY", status: "LULUS" }
+        ];
+
+        function cekHasil() {
+            const input = document.getElementById('inputSearch').value.trim();
+            const resultDiv = document.getElementById('result');
+            const ucapan = document.getElementById('ucapan');
+            const namaSiswa = document.getElementById('namaSiswa');
+            const nisnSiswa = document.getElementById('nisnSiswa');
+            const badge = document.getElementById('badgeStatus');
+
+            if (input === "") {
+                alert("Silakan masukkan NISN terlebih dahulu!");
+                return;
+            }
+
+            const siswa = dataSiswa.find(s => s.nisn === input);
+
+            resultDiv.classList.remove('hidden');
+
+            if (siswa) {
+                namaSiswa.innerText = siswa.nama;
+                nisnSiswa.innerText = "NISN: " + siswa.nisn;
+                badge.innerText = siswa.status;
+                
+                if (siswa.status === "LULUS") {
+                    ucapan.innerText = "Selamat! Anda dinyatakan";
+                    ucapan.className = "text-sm font-medium mb-1 text-green-600";
+                    badge.className = "inline-block px-6 py-2 rounded-full font-bold text-sm tracking-widest uppercase bg-green-100 text-green-700 shadow-sm";
+                } else {
+                    ucapan.innerText = "Mohon maaf, Anda dinyatakan";
+                    ucapan.className = "text-sm font-medium mb-1 text-red-600";
+                    badge.className = "inline-block px-6 py-2 rounded-full font-bold text-sm tracking-widest uppercase bg-red-100 text-red-700 shadow-sm";
+                }
+            } else {
+                ucapan.innerText = "";
+                namaSiswa.innerText = "Data Tidak Ditemukan";
+                nisnSiswa.innerText = "Pastikan NISN yang dimasukkan benar.";
+                badge.innerText = "KOSONG";
+                badge.className = "inline-block px-6 py-2 rounded-full font-bold text-sm tracking-widest uppercase bg-gray-100 text-gray-400";
+            }
+        }
+    </script>
+</body>
+</html>
